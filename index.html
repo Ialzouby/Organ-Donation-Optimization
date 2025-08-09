@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DCD Rescue — Computer Algorithms to Optimize Organ Donation</title>
+  <meta name="description" content="A teaser for an automated donor evaluation and referral algorithm to expand DCD organ transplantation." />
+
+  <!-- Tailwind: class-based dark mode -->
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Theme init -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = saved ? (saved === 'dark') : prefersDark;
+      document.documentElement.classList.toggle('dark', useDark);
+    })();
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .dot { width: 12px; height: 12px; border-radius: 9999px; }
+
+    :root {
+      --bg: #fafafa; --fg: #111827;
+      --muted: #4b5563; --card: #ffffff; --card-border: #e5e7eb; --subtle: #f3f4f6;
+      --code-bg: #0b1020; --code-fg: #e5ecff; --code-border: #111a33;
+      --accent: #2563eb;
+    }
+    .dark {
+      --bg: #0a0a0a; --fg: #e5e7eb;
+      --muted: #9ca3af; --card: #0f0f12; --card-border: #1f2937; --subtle: #0b0b0d;
+      --code-bg: #0b1020; --code-fg: #e5ecff; --code-border: #111a33;
+      --accent: #60a5fa;
+    }
+
+    html, body { background: var(--bg) !important; color: var(--fg) !important; }
+    header { background: color-mix(in oklab, var(--bg) 85%, transparent) !important; border-color: var(--card-border) !important; }
+    section { border-color: var(--card-border) !important; }
+    .card, .panel { background: var(--card) !important; border: 1px solid var(--card-border) !important; }
+    .muted { color: var(--muted) !important; }
+    .subtle { background: var(--subtle) !important; }
+
+    .term { background: var(--card) !important; border: 1px solid var(--card-border) !important; border-radius: 1rem; overflow: hidden; }
+    .term-head { background: var(--subtle) !important; border-bottom: 1px solid var(--card-border) !important; }
+    .term-pre { background: var(--code-bg) !important; color: var(--code-fg) !important; border-top: 1px solid var(--code-border); margin: 0; }
+    .badge { border: 1px solid var(--card-border); padding: .25rem .75rem; border-radius: 9999px; }
+    .linkish { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <!-- Sticky header -->
+  <header class="sticky top-0 z-50 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="text-lg font-semibold">DCD Rescue</a>
+      <nav class="hidden md:flex gap-6 text-sm muted">
+        <a href="#overview">Overview</a>
+        <a href="#why">Why Now</a>
+        <a href="#approach">Approach</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#coming-soon">Coming Soon</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+      <button id="themeToggle" class="ml-4 rounded-full px-3 py-1 text-sm border" aria-label="Toggle theme">🌞/🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="subtle border-b">
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+      <p class="text-sm uppercase tracking-widest muted">Teaser — Research Preview</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mt-2">
+        Computer Algorithms to Optimize Organ Donation After Circulatory Death (DCD)
+      </h1>
+      <p class="mt-4 muted max-w-3xl">
+        We’re building an automated donor evaluation & referral algorithm designed to reduce missed opportunities
+        and accelerate organ offers—without adding work to already overburdened ICU teams.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <span class="badge">ICU Workflow</span>
+        <span class="badge">DCD / Thoracic</span>
+        <span class="badge">EHR Signals</span>
+        <span class="badge">Automation</span>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-4">
+        <figure class="card p-3 rounded-2xl">
+          <img src="assets/teaser_dcd_flow.png" alt="High-level DCD flow" class="w-full h-auto rounded-xl" />
+          <figcaption class="text-xs muted mt-2">High-level DCD opportunity window (placeholder).</figcaption>
+        </figure>
+        <figure class="card p-3 rounded-2xl">
+          <img src="assets/teaser_algo.png" alt="Algorithm block diagram" class="w-full h-auto rounded-xl" />
+          <figcaption class="text-xs muted mt-2">Automated donor evaluation & referral — concept sketch (placeholder).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section id="overview" class="border-b">
+    <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10">
+      <div class="prose prose-neutral dark:prose-invert">
+        <h2>Overview</h2>
+        <p>
+          Potential donor organs are lost every day due to workflow friction, human factors, and underuse of
+          readily available EHR signals. Our forthcoming paper outlines a practical path to automate early donor
+          identification and streamline referral—especially for donation after circulatory death (DCD).
+        </p>
+        <p class="muted text-sm">
+          Full methods, data, and validation results will appear with the preprint. This page intentionally avoids
+          specifics ahead of peer-review.
+        </p>
+      </div>
+      <div class="prose prose-neutral dark:prose-invert">
+        <h2>What this is <em>not</em></h2>
+        <ul>
+          <li>No bedside prognostication tool.</li>
+          <li>No clinical decision replacement—alerts augment existing protocols.</li>
+          <li>No change to consent or ethical frameworks—only earlier signal and faster handoffs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Now -->
+  <section id="why" class="border-b subtle">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-semibold">Why Now</h2>
+      <p class="mt-2 muted max-w-3xl">
+        Advances in extracorporeal perfusion and modern DCD protocols broaden the donor pool—but timely detection
+        and referral remain fragile in real ICU conditions. Automating the “recognize → notify” loop can convert
+        near-misses into real offers.
+      </p>
+      <div class="mt-6 grid md:grid-cols-3 gap-4">
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">EHR Readiness</div>
+          <div class="text-sm muted mt-1">Simple, robust flowsheet signals are already charted; we leverage them.</div>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">ICU Reality</div>
+          <div class="text-sm muted mt-1">High cognitive load → delays in referral. Automation reduces dependence on perfect timing.</div>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">OPO Coordination</div>
+          <div class="text-sm muted mt-1">Earlier, structured notifications accelerate evaluation and transport logistics.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach (high-level, teaser only) -->
+  <section id="approach" class="border-b">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-semibold">Approach</h2>
+      <p class="mt-2 muted max-w-3xl">
+        At a high level, our software ingests selected EHR datapoints, applies an exclusion/eligibility ruleset,
+        and—upon criteria—initiates a structured, auditable referral workflow to the OPO with ICU notifications.
+      </p>
+
+      <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm">
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">Signals (Examples)</div>
+          <ul class="mt-2 list-disc list-inside muted">
+            <li>Age & problem list flags</li>
+            <li>Select diagnoses & statuses</li>
+            <li>Recent cardiac function values</li>
+          </ul>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">Rules & Safeguards</div>
+          <ul class="mt-2 list-disc list-inside muted">
+            <li>Simple exclusion logic</li>
+            <li>Specificity to mitigate alarm fatigue</li>
+            <li>Role-appropriate alerts</li>
+          </ul>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">Outputs</div>
+          <ul class="mt-2 list-disc list-inside muted">
+            <li>Rapid notifications (ICU & OPO)</li>
+            <li>Traceable referral events</li>
+            <li>Operational analytics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 panel rounded-2xl p-5">
+        <img src="assets/decision_teaser.png" alt="Decision teaser diagram" class="w-full h-auto rounded-xl" />
+        <p class="text-xs muted mt-2">Teaser decision schematic. Full algorithmic pathways will be released with the paper.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow (teaser) -->
+  <section id="workflow" class="border-b subtle">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-semibold">ICU → OPO Workflow (Concept)</h2>
+      <p class="mt-2 muted">
+        The system watches for key events and simple compound criteria, then triggers a structured, low-friction referral.
+        Below is a conceptual (non-final) flow:
+      </p>
+
+      <ol class="mt-6 grid md:grid-cols-2 gap-4 text-sm">
+        <li class="panel rounded-2xl p-4"><span class="font-semibold">1. Detect</span> — Monitor select EHR fields & orders.</li>
+        <li class="panel rounded-2xl p-4"><span class="font-semibold">2. Screen</span> — Apply conservative exclusion logic.</li>
+        <li class="panel rounded-2xl p-4"><span class="font-semibold">3. Notify</span> — Send role-targeted alerts to ICU + initiate OPO referral.</li>
+        <li class="panel rounded-2xl p-4"><span class="font-semibold">4. Track</span> — Create an auditable referral event for QA.</li>
+      </ol>
+
+      <div class="term mt-8">
+        <div class="term-head flex items-center gap-2 px-4 py-2">
+          <span class="dot bg-red-500"></span>
+          <span class="dot bg-yellow-400"></span>
+          <span class="dot bg-green-500"></span>
+          <span class="ml-3 text-xs uppercase tracking-wider muted">Demo — Stay Updated</span>
+          <button class="ml-auto text-xs underline decoration-dotted" data-copy="#cmd-subscribe">Copy</button>
+        </div>
+        <pre id="cmd-subscribe" class="term-pre px-4 py-4 text-sm leading-relaxed"><code>$ # Join the preprint notification list
+$ echo "your@email.com" &gt;&gt; interest_list.txt
+# (Or just click the 'Get Notified' button below.)</code></pre>
+      </div>
+
+      <div class="mt-6">
+        <a href="#coming-soon" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border">
+          Get Notified
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coming Soon -->
+  <section id="coming-soon" class="border-b">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-semibold">Coming Soon</h2>
+      <div class="grid md:grid-cols-3 gap-4 mt-4">
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">Preprint</div>
+          <div class="text-sm muted mt-1">Full methodology, data sources, and validation results.</div>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">System Design</div>
+          <div class="text-sm muted mt-1">Detailed algorithm flow & alerting safeguards (alarm-fatigue mitigation).</div>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <div class="font-semibold">Implementation Notes</div>
+          <div class="text-sm muted mt-1">Deployment considerations for EHR integration and OPO coordination.</div>
+        </div>
+      </div>
+
+      <form class="mt-8 panel rounded-2xl p-5" onsubmit="event.preventDefault(); subscribe();">
+        <label for="email" class="block text-sm font-medium mb-2">Get notified when the paper drops</label>
+        <div class="flex gap-2">
+          <input id="email" type="email" required placeholder="you@institution.edu" class="flex-1 rounded-xl px-3 py-2 bg-transparent border outline-none" />
+          <button class="rounded-xl px-4 py-2 border">Notify me</button>
+        </div>
+        <p id="sub-msg" class="text-xs muted mt-2"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- BibTeX (placeholder) -->
+  <section id="bibtex" class="border-b subtle">
+    <div class="max-w-6xl mx-auto px-4 py-12 prose prose-neutral dark:prose-invert">
+      <h2>BibTeX</h2>
+      <pre><code>@misc{alzouby2025dcdrescue,
+  title  = {Computer Algorithms to Optimize Organ Donation After Circulatory Death (DCD)},
+  author = {Issam Alzouby and collaborators},
+  year   = {2025},
+  note   = {Preprint forthcoming},
+  url    = {https://example.org/dcd-rescue}
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 text-center text-sm muted">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>© <span id="year"></span> DCD Rescue • <a href="#top" class="linkish">Back to top</a></p>
+    </div>
+  </footer>
+
+  <!-- Helpers -->
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Copy buttons
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sel = btn.getAttribute('data-copy');
+        const el = document.querySelector(sel);
+        if (!el) return;
+        const text = el.textContent.replace(/^\$ /gm, '');
+        navigator.clipboard.writeText(text).then(() => {
+          const old = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = old), 1200);
+        });
+      });
+    });
+
+    // Tiny “subscribe” demo (local only)
+    function subscribe() {
+      const el = document.getElementById('email');
+      const msg = document.getElementById('sub-msg');
+      if (!el.value) return;
+      msg.textContent = 'Thanks! We\'ll email you when the preprint is live.';
+      el.value = '';
+    }
+  </script>
+</body>
+</html>
